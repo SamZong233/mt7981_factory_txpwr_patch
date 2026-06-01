@@ -523,10 +523,11 @@ dump_factory_if_needed() {
     [ ! -e "$dev" ] && { echo "$(T ERR_NO_MTD_DEV) $dev" >&2; show_usage >&2; exit 1; }
 
     local out="/tmp/factory_dump.bin"
-    echo "$(T DUMP_FOUND_FACTORY) $dev"
-    echo "$(T DUMP_MAKING) $out ..."
+    #fixed a minor bug here
+    echo "$(T DUMP_FOUND_FACTORY) $dev" >&2
+    echo "$(T DUMP_MAKING) $out ..." >&2
     dd if="$dev" of="$out" bs=1M 2>/dev/null
-    echo "$(T DUMP_DONE) $out"
+    echo "$(T DUMP_DONE) $out" >&2
     echo "$out"
 }
 
